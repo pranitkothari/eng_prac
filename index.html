@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12131a">
+<meta name="description" content="Anuvaad Blitz — translate Hindi to English against the clock. Scored on accuracy and speed.">
+<title>Anuvaad Blitz — Hindi → English speed translation</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <button class="brand" data-go="home" aria-label="Home"><span class="logo">अ→A</span><span class="brand-name">Anuvaad Blitz</span></button>
+    <div class="hud">
+      <div class="hud-item" id="hud-streak" title="Daily streak">🔥 <b>0</b></div>
+      <div class="hud-item" id="hud-coins" title="Coins">🪙 <b>0</b></div>
+      <button class="hud-item lvl" id="hud-level" data-go="profile" title="Level"><span class="lvl-badge">1</span><span class="xpbar"><i></i></span></button>
+      <button class="icon-btn" data-go="settings" aria-label="Settings">⚙️</button>
+    </div>
+  </header>
+  <main id="screen"></main>
+  <nav id="tabbar">
+    <button data-go="home">🏠<span>Play</span></button>
+    <button data-go="stats">📈<span>Stats</span></button>
+    <button data-go="awards">🏆<span>Awards</span></button>
+    <button data-go="shop">🛒<span>Shop</span></button>
+  </nav>
+</div>
+<div id="toasts"></div>
+<div id="modal" class="hidden"></div>
+<canvas id="confetti"></canvas>
+<script src="js/bank.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/app.js"></script>
+<script>
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+</script>
+</body>
+</html>
